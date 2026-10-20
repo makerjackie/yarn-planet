@@ -14,8 +14,7 @@ pencil-sketch planet, plug the thread into whatever needs it, and watch color fl
 ▶ **Trailer (27 s):** [YouTube](https://www.youtube.com/watch?v=EATwc16lWoM) · [Bilibili 中文版](https://www.bilibili.com/video/BV1xnJo69EHs/) · [1080p downloads](https://github.com/makerjackie/yarn-planet/releases/tag/v1.0.0)
 &nbsp;&nbsp;🎮 **Play:** https://yarn.ynot.games/ (desktop and phone, no install)
 
-**Making of:** [中文长文](docs/making-of.md) · [English article](docs/making-of.en.md)
-&nbsp;&nbsp;🪐 **Build your own:** [提示词与经验](docs/build-your-own.md) · [prompt and lessons](docs/build-your-own.en.md)
+📝 **Making of, plus a prompt to build your own planet:** [中文长文](docs/making-of.md) · [English article](docs/making-of.en.md)
 
 ## About · 简介
 
@@ -77,9 +76,8 @@ the live game only shows threads that real players left.
   with ffmpeg. See [scripts/promo/README.md](scripts/promo/README.md).
 - Development happened in a private repository; this public repository starts from a cleaned snapshot.
 
-The full story is in the [making-of article](docs/making-of.en.md) ([中文](docs/making-of.md)). If you
-want to make a planet of your own, start from the [prompt](docs/build-your-own.en.md)
-([中文提示词](docs/build-your-own.md)).
+The full story is in the [making-of article](docs/making-of.en.md) ([中文](docs/making-of.md)). It ends with
+the prompt we would give an AI coding tool to make a small planet of your own, and what we learned.
 
 ## Run it
 
