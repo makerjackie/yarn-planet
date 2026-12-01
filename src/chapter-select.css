@@ -1,0 +1,16 @@
+/* Chapter tabs on the title screen (shared by both chapters). */
+.chapter-picker { display: flex; gap: 10px; margin: 0 0 14px; padding: 5px; border-radius: 14px; background: rgb(246 241 228 / 86%); border: 1.5px solid var(--ink-faint); backdrop-filter: blur(3px); pointer-events: auto; }
+.chapter-tab { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 128px; padding: 7px 16px 8px; border: 2px solid transparent; border-radius: var(--radius); color: var(--ink); text-decoration: none; line-height: 1.25; transition: transform 120ms, background 120ms; }
+.chapter-tab b { font-size: 12px; letter-spacing: .08em; opacity: .7; }
+.chapter-tab span { font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+.chapter-tab:hover { background: var(--paper-deep); transform: translateY(-1px) rotate(-.5deg); }
+.chapter-tab.current { border-color: var(--ink); background: var(--accent); box-shadow: 0 2px 0 var(--ink); }
+.chapter-tab.current:hover { transform: none; }
+.chapter-tab.current b { opacity: .85; }
+.chapter-new { position: absolute; top: -9px; right: -8px; padding: 1px 7px; border: 1.5px solid var(--ink); border-radius: 999px; background: #ff8fb1; color: var(--ink); font-size: 11px; font-style: normal; font-weight: 800; transform: rotate(8deg); }
+.chapter-picker.leaving { opacity: .6; pointer-events: none; }
+.chapter-two { --accent: #ffb3c9; }
+@media (max-width: 420px) {
+  .chapter-tab { min-width: 0; padding: 6px 10px 7px; }
+  .chapter-tab span { font-size: 13.5px; }
+}

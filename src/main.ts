@@ -33,6 +33,7 @@ import { Online, apiOrigin, fetchThreads } from './net/online';
 import { Peers, SocialUI, greetingText } from './net/social';
 import { WalkRecorder, threadColor, uploadWalk } from './net/walk';
 import type { Vec3 } from './net/protocol';
+import { mountChapterSelect } from './chapter-select';
 
 // Film/promo only: ?woven shows SIMULATED routes (scripts/woven-sample.ts) on a finished
 // planet without touching the save. Never present that view as real players.
@@ -48,6 +49,7 @@ function localizePage() {
 localizePage(); subscribeLanguage(localizePage);
 
 const ui = new GameUI(document.querySelector<HTMLElement>('#ui')!);
+mountChapterSelect(1);
 const sound = new GameSound();
 ui.onSound = enabled => sound.setEnabled(enabled);
 document.querySelector('#ui')!.addEventListener('click', event => {

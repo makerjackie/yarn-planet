@@ -127,9 +127,14 @@ export const UI_COPY = {
 export type UICopyKey = keyof typeof UI_COPY;
 export type CopyResolver = string | (() => string);
 
+/** Optional per-page replacement of interface lines (chapter two re-labels the
+ * journal, help and chapter card). Returning undefined keeps the default. */
+let copyOverride: ((key: string) => string | undefined) | null = null;
+export function setCopyOverride(override: ((key: string) => string | undefined) | null): void { copyOverride = override; }
+
 export function uiCopy(key: UICopyKey, values: Record<string, string | number> = {}): string {
   const language = getLanguage();
-  const copy = language === 'zh' || language === 'en' ? UI_COPY[key][language] : ADDITIONAL_LOCALES[language].ui[key];
+  const copy = copyOverride?.(key) ?? (language === 'zh' || language === 'en' ? UI_COPY[key][language] : ADDITIONAL_LOCALES[language].ui[key]);
   return copy.replace(/\{(\w+)\}/g, (placeholder, name: string) => String(values[name] ?? placeholder));
 }
 

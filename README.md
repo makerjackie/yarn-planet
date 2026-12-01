@@ -32,6 +32,7 @@ wrapped around the planet together.
 走完第一章，你走过的路会作为一根彩线留在星球上；夜晚的标题画面里，是所有人留下的线。
 
 - **Chapter 1:** 3 districts (harbor, workshop hill, old street) and a great tree, 9 threads to connect
+- **Chapter 2 · The Cloud Pasture** ([/chapter2/](https://yarn.ynot.games/chapter2/)): a new, smaller planet. Walk a loop around runaway cloud sheep to lasso them home (they won't step over yarn on the ground), then carry a golden thread all the way around the planet to tie it with a bow. Pick either chapter on the title screen; saves are separate
 - **Languages:** 简体中文 · 繁體中文 · English · 日本語 · 한국어
 - **Saves:** progress stays in your browser; no account
 - **Everything is code:** every model, character, animation, shader and sound is generated in code;
@@ -98,6 +99,8 @@ Online play needs the Worker. Run `npx wrangler dev` and open the game with
 |---|---|
 | `src/main.ts` | Wiring: loop, input, camera, chapter director, online |
 | `src/chapter/` | Chapter data (ids, coordinates, copy) and the director |
+| `src/chapter2/`, `chapter2/index.html` | Chapter two: Tuft Planet, the lasso, the sheep, its cast, story and copy (own page at `/chapter2/`) |
+| `src/chapter-select.ts` | Chapter tabs on both title screens |
 | `src/physics.ts`, `src/sphere.ts`, `src/camera.ts`, `src/player.ts` | Capsule physics on a sphere, transported headings, collision-aware follow camera |
 | `src/world/`, `src/character/`, `src/residents/` | The planet, buildings, props and characters, all built from primitives |
 | `src/thread/` | The thread you lay: path recording, sag and tension, cord mesh, sockets |
@@ -106,8 +109,8 @@ Online play needs the Worker. Run `npx wrangler dev` and open the game with
 | `src/net/`, `worker/` | Presence, greetings and stored walks (client and Worker) |
 | `src/ui*`, `src/locales/` | Interface and the five languages |
 | `tests/` | Unit tests (`npm test`), plus the nav grid used by the keyboard-only playtest |
-| `scripts/` | Screenshots (`shot.mjs`), keyboard-only playtest, deployment check, trailer pipeline |
-| `docs/DESIGN.md` | Design document (Chinese): pillars, palette, map, chapter flow, cast |
+| `scripts/` | Screenshots (`shot.mjs`), keyboard-only playtest, chapter-two playtest (`chapter2-playtest.mjs`), deployment check, trailer pipeline |
+| `docs/DESIGN.md`, `docs/DESIGN-chapter2.md` | Design documents (Chinese): pillars, palette, map, chapter flow, cast |
 
 ## Online play and privacy
 
