@@ -335,7 +335,14 @@ async function boot() {
   // Title: the little planet turning slowly, its balloon side toward us.
   const titleAxis = new Vector3(.15, 1, .1).normalize();
   const titleBase = world.spawnNormal.clone().addScaledVector(new Vector3(0, 1, 0), 0.25).normalize();
+  // DEV only (share-image capture): a fixed title view.
+  let titleOverride: { direction: Vector3; up: Vector3; scale: number } | null = null;
   const titleCamera = () => {
+    if (titleOverride) {
+      camera.position.copy(titleOverride.direction).multiplyScalar(R2 * titleOverride.scale);
+      camera.up.copy(titleOverride.up.clone().projectOnPlane(titleOverride.direction).normalize()); camera.lookAt(0, 0, 0);
+      return;
+    }
     const direction = titleBase.clone().applyAxisAngle(titleAxis, Math.sin(time * .07) * .5 + time * 0.02);
     camera.position.copy(direction).multiplyScalar(R2 * (camera.aspect < .8 ? 4.6 : 3.6));
     camera.up.copy(titleAxis.clone().projectOnPlane(direction).normalize()); camera.lookAt(0, 0, 0);
@@ -369,6 +376,13 @@ async function boot() {
       catch(id: string) { const sheep = herd.sheep.find(s => s.id === id); if (sheep?.wild) { herd.capture(sheep, time); progress.bringHome([sheep.id], null); } },
       orbit(dx: number, dy: number) { follow.orbit(dx, dy); },
       zoom(delta: number) { follow.zoom(delta); },
+      titleView(lat: number, lon: number, scale = 3.6, upLat = 90, upLon = 0) { titleOverride = { direction: dir(lat, lon), up: dir(upLat, upLon), scale }; },
+      ring(lat: number, lon: number, radius: number) {
+        const c = dir(lat, lon), t = sphereTangent(c), b = new Vector3().crossVectors(c, t), points: number[] = [];
+        for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2; const n = c.clone().addScaledVector(t, Math.cos(a) * radius / R2).addScaledVector(b, Math.sin(a) * radius / R2).normalize(); const r = world.sampleRadius(n) + 0.046; points.push(n.x * r, n.y * r, n.z * r); }
+        lasso.addRing(points, false);
+      },
+      look: toonShared,
       ribbonPoint(t: number) { const n = ribbonPoint(t); return n.multiplyScalar(world.sampleRadius(n)).toArray(); },
       talk(id: string) { const npc = npcs.find(n => n.id === id); if (npc) talk(npc); },
       ui, sound, herd, lasso, ribbon, world, player, director, progress, camera, follow, capturePostcard,
